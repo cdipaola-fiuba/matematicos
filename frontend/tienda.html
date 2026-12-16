@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MathQuest - Tienda de Avatares y Certificado</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="tienda">
+    <header class="navbar">
+        <div class="logo">
+            <a href="index.html">
+                <img src="imagenes/logo.jpeg" alt="Logo MathQuest" class="navbar-logo-img">
+                <span>MathQuest</span>
+            </a>
+        </div>
+        <div class="nav-stats">
+            <span id="nav-avatar">🧑</span>
+            <span id="nav-xp">XP: 0</span>
+            <span id="nav-points">Puntos: 0 🏆</span>
+        </div>
+        <button id="btn-menu" class="hamburger-btn" aria-label="Menú">☰</button>
+    </header>
+
+    <aside id="side-menu" class="side-menu hidden">
+        <div class="menu-header">
+            <h3>Configuración y Servicios</h3>
+            <button id="btn-close-menu" class="close-btn">✕</button>
+        </div>
+        <ul class="menu-list">
+            <li><button id="btn-toggle-music" class="menu-action-btn">🎵 Música de fondo: OFF</button></li>
+            <li><button id="btn-toggle-theme" class="menu-action-btn">🌙 Modo Oscuro</button></li>
+            <li><a href="index.html" class="menu-link">🏠 Inicio</a></li>
+            <li><a href="juego.html" class="menu-link">🎮 Zona de Práctica</a></li>
+            <li><a href="tienda.html" class="menu-link">🛒 Tienda y Certificado</a></li>
+            <li><a href="admin.html" class="menu-link">⚙️ Panel Admin (CRUD)</a></li>
+        </ul>
+    </aside>
+
+    <main class="container">
+        <!-- Tienda de Avatares -->
+        <section class="card">
+            <h2>🛒 Tienda de Avatares (Canjea tus Puntos)</h2>
+            <p>Usa los puntos acumulados al resolver ejercicios para desbloquear y equipar tu avatar.</p>
+            <div id="avatars-grid" class="avatars-grid"></div>
+        </section>
+
+        <!-- Vitrina de Insignias -->
+        <section class="card">
+            <h2>🏅 Tus Insignias y Recompensas</h2>
+            <div id="all-badges-grid" class="badges-grid"></div>
+        </section>
+
+        <!-- Generador de Certificado Oficial -->
+        <section class="card">
+            <h2>🎓 Certificado Oficial de Finalización</h2>
+            <div id="cert-locked-msg" class="alert-box">
+                Completa el 100% de un ciclo (Primario o Secundario) en la <a href="juego.html">Zona de Práctica</a> para habilitar tu certificado descargable.
+            </div>
+
+            <div id="cert-unlocked-area" class="hidden">
+                <div class="cert-form">
+                    <label for="student-name">Nombre y Apellido del Estudiante:</label>
+                    <input type="text" id="student-name" placeholder="Ej: Lionel Messi" maxlength="40">
+                    <button id="btn-generate-cert" class="btn-primary">Actualizar Vista Previa</button>
+                </div>
+
+                <canvas id="certificate-canvas" width="800" height="500"></canvas>
+                <br>
+                <button id="btn-download-cert" class="btn-jugar" style="font-size:1.1rem; padding:0.8rem 2rem;">⬇️ Descargar Certificado (PNG)</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

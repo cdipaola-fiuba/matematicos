@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MathQuest - Panel de Administración (CRUD Completo)</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .admin-tabs {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.2rem;
+        }
+        .tab-btn {
+            padding: 0.65rem 1.1rem;
+            border: 1px solid var(--border);
+            background: var(--card-bg);
+            color: var(--text-main);
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+        .tab-btn.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+    </style>
+</head>
+<body data-page="admin">
+    <header class="navbar">
+        <div class="logo">
+            <a href="index.html">
+                <img src="imagenes/logo.jpeg" alt="Logo MathQuest" class="navbar-logo-img">
+                <span>MathQuest</span>
+            </a>
+        </div>
+        <div class="nav-stats">
+            <span id="api-status-badge">🔄 Verificando API...</span>
+        </div>
+        <button id="btn-menu" class="hamburger-btn" aria-label="Menú">☰</button>
+    </header>
+
+    <aside id="side-menu" class="side-menu hidden">
+        <div class="menu-header">
+            <h3>Configuración y Servicios</h3>
+            <button id="btn-close-menu" class="close-btn">✕</button>
+        </div>
+        <ul class="menu-list">
+            <li><button id="btn-toggle-music" class="menu-action-btn">🎵 Música de fondo: OFF</button></li>
+            <li><button id="btn-toggle-theme" class="menu-action-btn">🌙 Modo Oscuro</button></li>
+            <li><a href="index.html" class="menu-link">🏠 Inicio</a></li>
+            <li><a href="juego.html" class="menu-link">🎮 Zona de Práctica</a></li>
+            <li><a href="tienda.html" class="menu-link">🛒 Tienda y Certificado</a></li>
+            <li><a href="admin.html" class="menu-link">⚙️ Panel Admin (CRUD)</a></li>
+        </ul>
+    </aside>
+
+    <main class="container">
+        <!-- Selector de Entidad (4 Tablas SQL) -->
+        <nav class="admin-tabs" aria-label="Entidades de la base de datos">
+            <button type="button" class="tab-btn active" data-tab="exercises">📐 1. Ejercicios (exercises)</button>
+            <button type="button" class="tab-btn" data-tab="levels">📚 2. Niveles (levels)</button>
+            <button type="button" class="tab-btn" data-tab="badges">🏅 3. Insignias (badges)</button>
+            <button type="button" class="tab-btn" data-tab="metrics">📊 4. Métricas (exercise_metrics)</button>
+        </nav>
+
+        <!-- ========================================================= -->
+        <!-- SECCIÓN 1: CRUD EXERCISES                                 -->
+        <!-- ========================================================= -->
+        <div id="panel-exercises" class="entity-panel">
+            <section class="card">
+                <h2 id="form-title">➕ Crear Nuevo Ejercicio</h2>
+                <form id="crud-form" class="crud-form">
+                    <input type="hidden" id="exercise-id">
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="exercise-level-select">Nivel / Tema Asociado (FK):</label>
+                            <select id="exercise-level-select" required>
+                                <option value="1">1 - Operaciones Básicas (Primaria)</option>
+                                <option value="2">2 - Álgebra y Trigonometría (Secundaria)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="exercise-dificultad">Dificultad:</label>
+                            <select id="exercise-dificultad" required>
+                                <option value="Facil">Fácil</option>
+                                <option value="Media" selected>Media</option>
+                                <option value="Dificil">Difícil</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="exercise-visual">Apoyo Visual / Fórmula:</label>
+                            <input type="text" id="exercise-visual" placeholder="Ej: 🍎🍎 + 🍎🍎🍎 o f(x) = 2x + 1">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="exercise-consigna">Consigna / Enunciado:</label>
+                        <textarea id="exercise-consigna" rows="2" placeholder="Escribe la pregunta del ejercicio..." required></textarea>
+                    </div>
+
+                    <div class="form-grid-options">
+                        <div class="form-group">
+                            <label for="opt-a">Opción A:</label>
+                            <input type="text" id="opt-a" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="opt-b">Opción B:</label>
+                            <input type="text" id="opt-b" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="opt-c">Opción C:</label>
+                            <input type="text" id="opt-c" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="opt-d">Opción D:</label>
+                            <input type="text" id="opt-d" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row" style="align-items: flex-end;">
+                        <div class="form-group">
+                            <label for="exercise-correcta">Respuesta Correcta:</label>
+                            <select id="exercise-correcta" required>
+                                <option value="A">Opción A</option>
+                                <option value="B">Opción B</option>
+                                <option value="C">Opción C</option>
+                                <option value="D">Opción D</option>
+                            </select>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" id="btn-save-exercise" class="btn-primary">💾 Guardar Ejercicio</button>
+                            <button type="button" id="btn-cancel-edit" class="btn-secondary hidden">Cancelar Edición</button>
+                        </div>
+                    </div>
+                </form>
+            </section>
+
+            <section class="card">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem;">
+                    <h2>📋 Banco de Ejercicios Registrados</h2>
+                    <select id="filter-ciclo" style="padding: 0.5rem; border-radius: 8px; border: 1px solid var(--border);">
+                        <option value="TODOS">Mostrar Todos</option>
+                        <option value="Primaria">Solo Primaria</option>
+                        <option value="Secundaria">Solo Secundaria</option>
+                    </select>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="crud-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Ciclo</th>
+                                <th>Nivel / Tema</th>
+                                <th>Consigna</th>
+                                <th>Correcta</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="crud-table-body"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- SECCIÓN 2: CRUD LEVELS                                    -->
+        <!-- ========================================================= -->
+        <div id="panel-levels" class="entity-panel hidden">
+            <section class="card">
+                <h2 id="level-form-title">➕ Crear Nuevo Nivel / Guía</h2>
+                <form id="level-form" class="crud-form">
+                    <input type="hidden" id="level-id">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="level-nombre">Nombre del Nivel / Tema:</label>
+                            <input type="text" id="level-nombre" placeholder="Ej: Fracciones y Decimales" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="level-ciclo">Ciclo Educativo:</label>
+                            <select id="level-ciclo" required>
+                                <option value="Primaria">Primaria</option>
+                                <option value="Secundaria">Secundaria</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="level-orden">Orden:</label>
+                            <input type="number" id="level-orden" value="1" min="1" required>
+                        </div>
+                    </div>
+                    <div class="form-row" style="align-items: flex-end;">
+                        <div class="form-group">
+                            <label for="level-descripcion">Descripción:</label>
+                            <input type="text" id="level-descripcion" placeholder="Temas incluidos en este nivel..." required>
+                        </div>
+                        <div class="form-group">
+                            <label for="level-badge-select">Insignia Asociada (FK):</label>
+                            <select id="level-badge-select">
+                                <option value="">Sin insignia asociada</option>
+                            </select>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" id="btn-save-level" class="btn-primary">💾 Guardar Nivel</button>
+                            <button type="button" id="btn-cancel-level" class="btn-secondary hidden">Cancelar</button>
+                        </div>
+                    </div>
+                </form>
+            </section>
+
+            <section class="card">
+                <h2>📚 Niveles Registrados</h2>
+                <div class="table-responsive">
+                    <table class="crud-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Ciclo</th>
+                                <th>Descripción</th>
+                                <th>Orden</th>
+                                <th>Insignia (FK)</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="levels-table-body"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- SECCIÓN 3: CRUD BADGES                                    -->
+        <!-- ========================================================= -->
+        <div id="panel-badges" class="entity-panel hidden">
+            <section class="card">
+                <h2 id="badge-form-title">➕ Crear Nueva Insignia</h2>
+                <form id="badge-form" class="crud-form">
+                    <input type="hidden" id="badge-id">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="badge-nombre">Nombre de la Insignia:</label>
+                            <input type="text" id="badge-nombre" placeholder="Ej: Maestro de Geometría" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="badge-icono">Ícono / Emoji:</label>
+                            <input type="text" id="badge-icono" value="🏅" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="badge-niveles">Niveles Requeridos:</label>
+                            <input type="number" id="badge-niveles" value="1" min="1" required>
+                        </div>
+                    </div>
+                    <div class="form-row" style="align-items: flex-end;">
+                        <div class="form-group">
+                            <label for="badge-descripcion">Descripción:</label>
+                            <input type="text" id="badge-descripcion" placeholder="Logro que obtiene el estudiante" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="badge-criterio">Criterio de Desbloqueo:</label>
+                            <input type="text" id="badge-criterio" placeholder="Ej: geometria_100" required>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" id="btn-save-badge" class="btn-primary">💾 Guardar Insignia</button>
+                            <button type="button" id="btn-cancel-badge" class="btn-secondary hidden">Cancelar</button>
+                        </div>
+                    </div>
+                </form>
+            </section>
+
+            <section class="card">
+                <h2>🏅 Insignias Registradas</h2>
+                <div class="table-responsive">
+                    <table class="crud-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Ícono</th>
+                                <th>Nombre</th>
+                                <th>Descripción</th>
+                                <th>Niveles</th>
+                                <th>Criterio</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="badges-table-body"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- SECCIÓN 4: CRUD EXERCISE_METRICS                          -->
+        <!-- ========================================================= -->
+        <div id="panel-metrics" class="entity-panel hidden">
+            <section class="card">
+                <h2 id="metric-form-title">➕ Registrar / Editar Métrica de Intento</h2>
+                <form id="metric-form" class="crud-form">
+                    <input type="hidden" id="metric-id">
+                    <div class="form-row" style="align-items: flex-end;">
+                        <div class="form-group">
+                            <label for="metric-exercise-select">Ejercicio Respondido (FK):</label>
+                            <select id="metric-exercise-select" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="metric-opcion">Opción Elegida:</label>
+                            <select id="metric-opcion" required>
+                                <option value="A">A</option>
+                                <option value="B">B</option>
+                                <option value="C">C</option>
+                                <option value="D">D</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="metric-correcta">¿Fue Correcta?:</label>
+                            <select id="metric-correcta" required>
+                                <option value="true">Sí (Correcta)</option>
+                                <option value="false">No (Incorrecta)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="metric-puntaje">Puntaje Obtenido:</label>
+                            <input type="number" id="metric-puntaje" value="25" min="0" required>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" id="btn-save-metric" class="btn-primary">💾 Guardar Métrica</button>
+                            <button type="button" id="btn-cancel-metric" class="btn-secondary hidden">Cancelar</button>
+                        </div>
+                    </div>
+                </form>
+            </section>
+
+            <section class="card">
+                <h2>📊 Historial de Métricas e Intentos</h2>
+                <div class="table-responsive">
+                    <table class="crud-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Ejercicio (FK)</th>
+                                <th>Elegida</th>
+                                <th>Resultado</th>
+                                <th>Puntaje</th>
+                                <th>Fecha</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="metrics-table-body"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

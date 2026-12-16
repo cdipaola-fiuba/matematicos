@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MathQuest - Plataforma Educativa de Matemática</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="inicio">
+    <header class="navbar">
+        <div class="logo">
+            <a href="index.html">
+                <img src="imagenes/logo.jpeg" alt="Logo MathQuest" class="navbar-logo-img">
+                <span>MathQuest</span>
+            </a>
+        </div>
+        <div class="nav-stats">
+            <span id="nav-avatar">🧑</span>
+            <span id="nav-xp">XP: 0</span>
+            <span id="nav-points">Puntos: 0 🏆</span>
+        </div>
+        <button id="btn-menu" class="hamburger-btn" aria-label="Menú">☰</button>
+    </header>
+
+    <!-- Menú Hamburguesa Lateral -->
+    <aside id="side-menu" class="side-menu hidden">
+        <div class="menu-header">
+            <h3 data-i18n="menu_title">Configuración y Servicios</h3>
+            <button id="btn-close-menu" class="close-btn">✕</button>
+        </div>
+        <ul class="menu-list">
+            <li>
+                <label data-i18n="lang_label">Idioma / Language:</label>
+                <select id="select-lang">
+                    <option value="es">Español</option>
+                    <option value="en">English</option>
+                </select>
+            </li>
+            <li>
+                <button id="btn-toggle-music" class="menu-action-btn">🎵 Música de fondo: OFF</button>
+            </li>
+            <li>
+                <button id="btn-toggle-theme" class="menu-action-btn">🌙 Modo Oscuro</button>
+            </li>
+            <li>
+                <button id="btn-open-faq" class="menu-action-btn" data-i18n="faq_btn">❓ Contacto y FAQ</button>
+            </li>
+            <li><a href="index.html" class="menu-link">🏠 Inicio</a></li>
+            <li><a href="juego.html" class="menu-link">🎮 Zona de Práctica</a></li>
+            <li><a href="tienda.html" class="menu-link">🛒 Tienda y Certificado</a></li>
+            <li><a href="admin.html" class="menu-link">⚙️ Panel Admin (CRUD)</a></li>
+        </ul>
+    </aside>
+
+    <!-- Modal FAQ y Contacto -->
+    <div id="modal-faq" class="modal hidden">
+        <div class="modal-content">
+            <span id="close-faq" class="close-btn">✕</span>
+            <h2>Preguntas Frecuentes y Contacto</h2>
+            <p><strong>¿Necesito registrarme?</strong> No, el sistema funciona en Modo Práctica Libre guardando tu progreso localmente en el navegador.</p>
+            <p><strong>¿Cómo obtengo el certificado?</strong> Completando el 100% de los ejercicios de un ciclo en Modo Examen o Práctica.</p>
+            <p><strong>Contacto soporte:</strong> soporte@mathquest-edu.org</p>
+        </div>
+    </div>
+
+    <main class="container hero-container">
+        <section class="card presentation-card">
+            <img src="imagenes/logo.jpeg" alt="MathQuest - Practica, Aprende, Mejora" class="hero-logo-banner">
+            <h1 data-i18n="hero_title">Plataforma Interactiva de Matemática</h1>
+            <p class="subtitle" data-i18n="hero_desc">
+                Aprendizaje gamificado orientado a estudiantes de nivel Primario y Secundario. Practica, acumula experiencia, desbloquea insignias y canjea avatares.
+            </p>
+
+            <div class="cta-center" style="gap: 1rem; flex-wrap: wrap; align-items: center;">
+                <a href="juego.html" class="btn-jugar" data-i18n="btn_play">JUGAR</a>
+                <a href="admin.html" class="btn-secondary" style="text-decoration: none; padding: 1rem 1.8rem; border-radius: 50px;">⚙️ Gestionar Ejercicios (CRUD)</a>
+            </div>
+
+            <div class="objectives-box">
+                <h2 data-i18n="obj_title">Objetivos del Proyecto</h2>
+                <ul class="objectives-list">
+                    <li>Implementar una arquitectura Cliente-Servidor funcional mediante una API REST.</li>
+                    <li>Diseñar y consultar un modelo de Base de Datos Relacional con sus respectivas tablas y relaciones.</li>
+                    <li>Implementar operaciones CRUD completas para la gestión de contenidos educativos (Ejercicios, Niveles e Insignias).</li>
+                    <li>Desarrollar una interfaz frontend estática, responsiva e interactiva mediante manipulación del DOM.</li>
+                    <li>Desplegar y containerizar el sistema completo usando Docker y Docker Compose.</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
