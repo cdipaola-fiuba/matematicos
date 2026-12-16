@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MathQuest - Zona de Práctica y Examen</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="juego">
+    <header class="navbar">
+        <div class="logo">
+            <a href="index.html">
+                <img src="imagenes/logo.jpeg" alt="Logo MathQuest" class="navbar-logo-img">
+                <span>MathQuest</span>
+            </a>
+        </div>
+        <div class="nav-stats">
+            <span id="nav-avatar">🧑</span>
+            <span id="nav-xp">XP: 0</span>
+            <span id="nav-points">Puntos: 0 🏆</span>
+        </div>
+        <button id="btn-menu" class="hamburger-btn" aria-label="Menú">☰</button>
+    </header>
+
+    <aside id="side-menu" class="side-menu hidden">
+        <div class="menu-header">
+            <h3>Configuración y Servicios</h3>
+            <button id="btn-close-menu" class="close-btn">✕</button>
+        </div>
+        <ul class="menu-list">
+            <li><button id="btn-toggle-music" class="menu-action-btn">🎵 Música de fondo: OFF</button></li>
+            <li><button id="btn-toggle-theme" class="menu-action-btn">🌙 Modo Oscuro</button></li>
+            <li><a href="index.html" class="menu-link">🏠 Inicio</a></li>
+            <li><a href="juego.html" class="menu-link">🎮 Zona de Práctica</a></li>
+            <li><a href="tienda.html" class="menu-link">🛒 Tienda y Certificado</a></li>
+            <li><a href="admin.html" class="menu-link">⚙️ Panel Admin (CRUD)</a></li>
+        </ul>
+    </aside>
+
+    <main class="container">
+        <!-- Panel de Barras de Progreso -->
+        <section class="card progress-panel">
+            <div class="progress-row">
+                <span>Progreso General del Ciclo</span>
+                <div class="progress-bar"><div id="bar-general" class="progress-fill" style="width: 0%;"></div></div>
+                <span id="txt-general">0%</span>
+            </div>
+            <div class="progress-row">
+                <span>Progreso de la Guía Actual</span>
+                <div class="progress-bar"><div id="bar-topic" class="progress-fill topic-fill" style="width: 0%;"></div></div>
+                <span id="txt-topic">0/4</span>
+            </div>
+        </section>
+
+        <!-- Paso 1: Selección de Nivel y Modo -->
+        <section id="step-selection" class="card">
+            <h2>Selecciona tu Nivel Educativo y Modalidad</h2>
+            <div class="mode-selector">
+                <label>
+                    <input type="radio" name="game-mode" value="practica" checked>
+                    <strong>Modo Práctica Libre</strong> (Sin límite de tiempo, permite saltar)
+                </label>
+                <label>
+                    <input type="radio" name="game-mode" value="examen">
+                    <strong>Modo Examen</strong> (Con temporizador, música y mayor puntaje)
+                </label>
+            </div>
+
+            <div class="cycle-grid">
+                <div class="cycle-card cycle-card-primaria">
+                    <div class="cycle-icon">🎒</div>
+                    <h3>Ciclo Primario</h3>
+                    <p>Suma, Resta, Multiplicación y División con soporte visual.</p>
+                    <button class="btn-primary select-cycle-btn" data-cycle="Primaria">Comenzar Primaria</button>
+                </div>
+
+                <div class="cycle-card cycle-card-secundaria">
+                    <div class="cycle-icon">📐</div>
+                    <h3>Ciclo Secundario</h3>
+                    <p>Ecuaciones, Funciones Lineales y Cuadráticas, Trigonometría y Pitágoras.</p>
+                    <button class="btn-primary select-cycle-btn" data-cycle="Secundaria">Comenzar Secundaria</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Paso 2: Área de Resolución de Ejercicios -->
+        <section id="step-quiz" class="card hidden">
+            <div class="quiz-header">
+                <span id="quiz-badge-topic" class="tag">Tema</span>
+                <span id="quiz-timer" class="timer hidden">⏱️ 02:00</span>
+                <span id="quiz-counter">Ejercicio 1 de 4</span>
+            </div>
+
+            <div id="quiz-visual" class="quiz-visual"></div>
+            <h2 id="quiz-question" class="question-text">Cargando consigna...</h2>
+
+            <div id="options-container" class="options-grid"></div>
+
+            <!-- Feedback Animado (Messi y la Copa) -->
+            <div id="feedback-box" class="feedback-box hidden">
+                <div id="feedback-animation" class="messi-stage"></div>
+                <p id="feedback-text"></p>
+            </div>
+
+            <div class="quiz-controls">
+                <button id="btn-skip" class="btn-secondary">Saltar Ejercicio ⏭️</button>
+                <button id="btn-next" class="btn-primary hidden">Siguiente Ejercicio ➡️</button>
+            </div>
+        </section>
+
+        <!-- Paso 3: Resultados e Insignias -->
+        <section id="step-results" class="card hidden">
+            <h2>¡Nivel Completado! 🎉</h2>
+            <p id="results-summary"></p>
+            <h3>Insignias Desbloqueadas</h3>
+            <div id="unlocked-badges-list" class="badges-grid"></div>
+            <div class="cta-center" style="gap: 1rem; margin-top: 1.5rem;">
+                <button id="btn-restart" class="btn-secondary">Elegir Otro Ciclo</button>
+                <a href="tienda.html" class="btn-primary" style="text-decoration:none;">Ir a Tienda y Certificado 🏆</a>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
