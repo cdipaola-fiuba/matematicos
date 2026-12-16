@@ -13,7 +13,7 @@ services:
       - postgres_data:/var/lib/postgresql/data
       - ./01_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U noe -d tp_pg"]
+      test: ["CMD-SHELL", "pg_isready -U tp_user -d tp_pg"]
       interval: 5s
       timeout: 5s
       retries: 5
