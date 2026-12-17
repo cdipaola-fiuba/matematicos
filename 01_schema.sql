@@ -54,7 +54,7 @@ INSERT INTO levels (id, nombre, ciclo, descripcion, orden, insignia_asociada_id)
 ON CONFLICT (id) DO NOTHING;
 
 INSERT INTO exercises (id, level_id, consigna, opcion_a, opcion_b, opcion_c, opcion_d, opcion_correcta, dificultad, imagen_url) VALUES
-(1, 1, 'Si tienes 15 figuritas del mundial y te regalan 12 más, ¿cuántas tienes en total?', '25 figuritas', '27 figuritas', '30 figuritas', '22 figuritas', 'B', 'Facil', '🍎🍎🍎 + 🍎🍎🍎🍎'),
+(1, 1, 'Si tienes 15 figuritas del mundial y te regalan 12 más, ¿cuántas tienes en total?', '25 figuritas', '27 figuritas', '30 figuritas', '22 figuritas', 'B', 'Facil', '🍎🍎🍎 + 🍎🍎🍎🍎!'),
 (2, 1, 'En un torneo había 40 pelotas y se prestaron 16 para entrenar. ¿Cuántas quedaron?', '24 pelotas', '26 pelotas', '14 pelotas', '34 pelotas', 'A', 'Facil', '⚽⚽⚽⚽⚽ - ⚽⚽'),
 (3, 1, 'Cada caja trae 8 alfajores. Si compras 6 cajas, ¿cuántos alfajores tienes?', '42 alfajores', '54 alfajores', '48 alfajores', '36 alfajores', 'C', 'Media', '📦 x 6 = ⭐'),
 (4, 1, 'Queremos repartir 36 caramelos en partes iguales entre 4 amigos. ¿Cuántos recibe cada uno?', '8 caramelos', '7 caramelos', '10 caramelos', '9 caramelos', 'D', 'Media', '🍕🍕🍕🍕 ÷ 4'),
